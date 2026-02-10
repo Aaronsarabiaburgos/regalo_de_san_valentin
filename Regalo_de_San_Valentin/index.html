@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para el Equipo 💌</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTÉTICA GENERAL --- */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-color: #ffffff;
+            --maria-color: #2ecc71;
+            --carmen-color: #5dade2;
+            --carlos-color: #e74c3c;
+            --font-read: 'Montserrat', sans-serif;
+            --font-pixel: 'Press Start 2P', cursive;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            font-family: var(--font-read);
+            height: 100vh;
+            overflow: hidden;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* --- FONDO ANIMADO (Partículas) --- */
+        .particle {
+            position: absolute;
+            bottom: -10px;
+            animation: floatUp linear infinite;
+            opacity: 0;
+            z-index: -1;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+        }
+
+        /* --- PANTALLAS --- */
+        .screen {
+            position: absolute; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 20px; opacity: 0; pointer-events: none; 
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(0.95); /* Efecto de entrada suave */
+            filter: blur(10px);
+        }
+        .screen.active { 
+            opacity: 1; pointer-events: all; z-index: 10; 
+            transform: scale(1); filter: blur(0);
+        }
+        .screen.hidden { opacity: 0; pointer-events: none; transform: scale(1.1); }
+
+        /* --- TIPOGRAFÍA Y BOTONES --- */
+        h1 { font-weight: 700; font-size: 2.5rem; margin-bottom: 10px; text-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        h2 { font-weight: 300; font-size: 1.5rem; margin-bottom: 30px; letter-spacing: 2px; }
+        
+        button {
+            font-family: var(--font-read); border: none; padding: 16px 32px; border-radius: 50px;
+            font-weight: 700; cursor: pointer; transition: 0.4s; margin-top: 25px; 
+            text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem;
+            background: rgba(255,255,255,0.9); color: #333;
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+        button:hover { 
+            transform: translateY(-3px) scale(1.05); 
+            box-shadow: 0 0 40px rgba(255,255,255,0.6); 
+            background: white;
+        }
+
+        /* --- PANTALLA DE CARGA --- */
+        .pixel-heart { font-size: 5rem; animation: heartbeat 1.5s infinite; margin-bottom: 20px; filter: drop-shadow(0 0 10px red); }
+        .loading-bar { width: 300px; height: 6px; background: rgba(255,255,255,0.1); border-radius: 10px; margin-top: 20px; overflow: hidden; }
+        .loading-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff9a9e, #fad0c4); animation: load 3.5s cubic-bezier(0.2, 0.6, 0.3, 1) forwards; }
+
+        /* --- FOTO GRUPAL (EFECTO CINE) --- */
+        .photo-frame {
+            position: relative; padding: 15px; 
+            background: rgba(255,255,255,0.15); 
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5); 
+            margin-bottom: 30px; max-width: 500px;
+            transform: rotate(-2deg); /* Un toque desenfadado */
+            transition: transform 0.5s;
+        }
+        .photo-frame:hover { transform: rotate(0deg) scale(1.02); }
+        .group-photo { 
+            width: 100%; border-radius: 12px; display: block; max-height: 45vh; object-fit: cover; 
+            animation: breathe 8s ease-in-out infinite; /* La foto respira */
+        }
+        .group-text { font-style: italic; opacity: 0.9; font-size: 1.1rem; margin-top: 10px;}
+
+        /* --- TARJETAS DE CRISTAL (SELECCIÓN) --- */
+        .cards-container { display: flex; gap: 25px; flex-wrap: wrap; justify-content: center; perspective: 1000px; }
+        .card {
+            background: var(--glass-bg); 
+            backdrop-filter: blur(12px); 
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 25px; border-radius: 20px; width: 130px; 
+            cursor: pointer; transition: 0.4s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .card:hover { 
+            transform: translateY(-15px) rotateX(10deg); 
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.5);
+        }
+        
+        .card-maria:hover .avatar { text-shadow: 0 0 20px var(--maria-color); transform: scale(1.2); }
+        .card-carmen:hover .avatar { text-shadow: 0 0 20px var(--carmen-color); transform: scale(1.2); }
+        .card-carlos:hover .avatar { text-shadow: 0 0 20px var(--carlos-color); transform: scale(1.2); }
+        
+        .avatar { font-size: 3.5rem; margin-bottom: 15px; transition: 0.3s; }
+        .card h3 { margin: 0; font-size: 1.1rem; font-weight: 600; }
+
+        /* --- MENSAJES --- */
+        .message-box { 
+            max-width: 650px; width: 90%; text-align: left; 
+            background: rgba(0,0,0,0.4); padding: 40px; border-radius: 30px;
+            backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        }
+        #msg-name { font-size: 3rem; margin: 0; letter-spacing: -2px; }
+        .divider { height: 3px; background: linear-gradient(90deg, white, transparent); width: 100%; margin: 15px 0 25px 0; opacity: 0.5; }
+        .typewriter-text { font-size: 1.2rem; line-height: 1.8; min-height: 180px; white-space: pre-wrap; font-weight: 300; }
+        
+        .btn-back { background: transparent; border: 2px solid white; color: white; margin-right: 15px; box-shadow: none; }
+        .btn-back:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+        .btn-final { background: linear-gradient(45deg, #ff9a9e, #fad0c4); border: none; color: #444; }
+
+        /* --- ANIMACIONES KEYFRAMES --- */
+        @keyframes heartbeat { 0% {transform: scale(1);} 15% {transform: scale(1.3);} 30% {transform: scale(1);} 45% {transform: scale(1.15);} 60% {transform: scale(1);} }
+        @keyframes load { 0% {width: 0%;} 100% {width: 100%;} }
+        @keyframes breathe { 0%, 100% { transform: scale(1); filter: brightness(1); } 50% { transform: scale(1.03); filter: brightness(1.1); } }
+        
+        /* Confeti Final */
+        .confetti { position: absolute; width: 10px; height: 10px; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(100vh) rotate(720deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="particles-container"></div>
+
+    <section id="screen-loading" class="screen active">
+        <div class="loader-content">
+            <div class="pixel-heart">❤️</div>
+            <h2 style="font-size: 1rem; opacity: 0.8; margin-top: 10px;">CONECTANDO CORAZONES...</h2>
+            <div class="loading-bar"><div class="loading-fill"></div></div>
+        </div>
+    </section>
+
+    <section id="screen-cover" class="screen hidden">
+        <h1 class="main-title">Feliz San Valentín<br><span style="font-size: 1.5rem; opacity: 0.8;">EQUIPO & FAMILIA</span></h1>
+        <p class="subtitle" style="font-style: italic; opacity: 0.7; margin-top: 20px;">"Los amigos son la familia que elegimos"</p>
+        <button onclick="goToGroup()">✨ ABRIR REGALO ✨</button>
+    </section>
+
+    <section id="screen-group" class="screen hidden">
+        <div class="photo-frame">
+            <img src="img/grupal.jpg" alt="Nosotros" class="group-photo" onerror="this.onerror=null; this.src='img/grupal.jpeg'">
+        </div>
+        <p class="group-text">Momentos que valen oro ✨</p>
+        <button onclick="goToSelection()">VER DEDICATORIAS ▶</button>
+    </section>
+
+    <section id="screen-selection" class="screen hidden">
+        <h2>¿Para quién es el mensaje?</h2>
+        <div class="cards-container">
+            <div class="card card-maria" onclick="showPersonalMessage('maria')">
+                <div class="avatar">💚</div><h3>María</h3>
+            </div>
+            <div class="card card-carmen" onclick="showPersonalMessage('carmen')">
+                <div class="avatar">🌌</div><h3>Carmen</h3>
+            </div>
+            <div class="card card-carlos" onclick="showPersonalMessage('carlos')">
+                <div class="avatar">❤️</div><h3>Carlos</h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="screen-message" class="screen hidden">
+        <div class="message-box">
+            <h1 id="msg-name">Nombre</h1>
+            <div class="divider"></div>
+            <p id="msg-text" class="typewriter-text"></p> 
+            <div class="buttons-row">
+                <button class="btn-back" onclick="goToSelection()">↩ Volver</button>
+                <button class="btn-final" onclick="goToFinal()">Final ✨</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="screen-final" class="screen hidden">
+        <div class="final-content">
+            <div style="font-size: 4rem; margin-bottom: 20px;">🥂</div>
+            <h1>Gracias por todo.</h1>
+            <p style="font-size: 1.2rem; line-height: 1.6;">No solo somos amigos...<br>somos familia elegida.</p>
+            <div style="margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.3); padding-top: 20px;">
+                Atte: <span style="font-weight: bold; font-size: 1.2rem;">Aarón Sarabia Burgos</span>
+            </div>
+            <br>
+            <button class="btn-back" onclick="location.reload()">↺ Reiniciar</button>
+        </div>
+    </section>
+
+    <script>
+        // --- 1. GENERADOR DE PARTÍCULAS (Corazones y Estrellas) ---
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const symbols = ['⭐', '✨', '💚', '💙', '❤️', '💫']; // Mezcla de símbolos
+            
+            setInterval(() => {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                p.style.animationDuration = (Math.random() * 5 + 3) + 's';
+                container.appendChild(p);
+                
+                // Eliminar partícula después de la animación para no saturar memoria
+                setTimeout(() => { p.remove(); }, 8000);
+            }, 300); // Crea una nueva cada 300ms
+        }
+
+        // --- 2. INICIO AUTOMÁTICO ---
+        createParticles();
+
+        setTimeout(() => {
+            changeScreen('screen-loading', 'screen-cover');
+        }, 3500);
+
+        // --- 3. NAVEGACIÓN ---
+        function changeScreen(fromId, toId) {
+            const fromScreen = document.getElementById(fromId);
+            const toScreen = document.getElementById(toId);
+            
+            fromScreen.classList.remove('active');
+            fromScreen.classList.add('hidden');
+            
+            setTimeout(() => {
+                toScreen.classList.remove('hidden');
+                toScreen.classList.add('active');
+                
+                // Si llegamos al final, lanzar confeti
+                if(toId === 'screen-final') launchConfetti();
+            }, 600);
+        }
+
+        function goToGroup() { changeScreen('screen-cover', 'screen-group'); }
+        
+        function goToSelection() { 
+            clearTimeout(typingTimeout);
+            document.querySelectorAll('.screen').forEach(s => {
+                s.classList.remove('active');
+                s.classList.add('hidden');
+            });
+            const selectionScreen = document.getElementById('screen-selection');
+            selectionScreen.classList.remove('hidden');
+            selectionScreen.classList.add('active');
+        }
+
+        function goToFinal() { changeScreen('screen-message', 'screen-final'); }
+
+        // --- 4. MENSAJES ---
+        const friendsData = {
+            maria: {
+                name: "María",
+                color: "#2ecc71",
+                text: "Mari, muchas gracias por ser mi amiga.\n\nGracias a ti empecé a juntarme con los demás, porque fuiste tú quien me acercó a los plebes, y eso me hace muy feliz.\n\nEres una persona increíble y hermosa. Estoy muy feliz de haberte conocido.\n\nTe quiero mucho."
+            },
+            carmen: {
+                name: "Carmen",
+                color: "#5dade2",
+                text: "Carmen, muchas gracias por ser mi amiga.\n\nEstoy muy feliz con tu amistad. Me encanta platicar y hacer bromas contigo. Disfruto mucho nuestras conversaciones y valoro la confianza que me tienes al contarme cosas de tu pasado.\n\nDe verdad me alegra haberte conocido. Gracias por cada momento.\n\nTe quiero muchísimo."
+            },
+            carlos: {
+                name: "Carlos",
+                color: "#e74c3c",
+                text: "Carlos, viejo, feliz día de la amistad.\n\nGracias por ser mi amigo. Me gusta mucho tu compañía, eres una persona increíble.\n\nTe agradezco mucho ese día que me hablaste para jugar cartas. Desde la primera vez me trataste como un amigo, y eso nunca lo voy a olvidar.\n\nGracias por todo, viejo. Te quiero mucho."
+            }
+        };
+
+        let typingTimeout; 
+        
+        function showPersonalMessage(personKey) {
+            const data = friendsData[personKey];
+            const nameTitle = document.getElementById('msg-name');
+            nameTitle.innerText = data.name;
+            nameTitle.style.color = data.color;
+            nameTitle.style.textShadow = `0 0 20px ${data.color}`;
+            
+            const textElement = document.getElementById('msg-text');
+            textElement.style.borderLeft = `3px solid ${data.color}`; // Detalle estético extra
+            textElement.style.paddingLeft = "20px";
+            textElement.innerText = ""; 
+            
+            changeScreen('screen-selection', 'screen-message');
+
+            setTimeout(() => {
+                typeWriter(data.text, textElement, 0);
+            }, 800);
+        }
+
+        function typeWriter(text, element, index) {
+            if (index < text.length) {
+                element.innerHTML += text.charAt(index);
+                typingTimeout = setTimeout(() => {
+                    typeWriter(text, element, index + 1);
+                }, 40); 
+            }
+        }
+
+        // --- 5. CONFETI FINAL ---
+        function launchConfetti() {
+            const colors = ['#ff9a9e', '#fad0c4', '#a18cd1', '#fbc2eb'];
+            for(let i=0; i<50; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.top = -10 + 'px';
+                c.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(c);
+            }
+        }
+    </script>
+</body>
+</html>
